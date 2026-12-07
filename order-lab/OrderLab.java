@@ -65,7 +65,7 @@ public final class OrderLab implements AutoCloseable {
 
     private void createOrder(HttpExchange exchange) throws IOException {
         String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-        Matcher matcher = Pattern.compile("\\s*\\{\\s*\"quantity\"\\s*:\\s*([0-9]+)\\s*}\\s*").matcher(body);
+        Matcher matcher = Pattern.compile("\\s*\\{\\s*\"quantity\"\\s*:\\s*(0|[1-9][0-9]*)\\s*}\\s*").matcher(body);
         if (!matcher.matches()) { send(exchange, 400, error("invalid_quantity")); return; }
         int quantity;
         try { quantity = Integer.parseInt(matcher.group(1)); }
@@ -75,7 +75,7 @@ public final class OrderLab implements AutoCloseable {
             if (quantity > stock) { send(exchange, 409, error("insufficient_stock")); return; }
             stock -= quantity;
             int id = nextId.getAndIncrement();
-            Order order = new Order(id, quantity, quantity * UNIT_PRICE_CENTS, "created");
+            Order order = new Order(id, quantity, quantity * (long) UNIT_PRICE_CENTS, "created");
             orders.put(id, order);
             send(exchange, 201, order.json());
         }
@@ -104,9 +104,10 @@ public final class OrderLab implements AutoCloseable {
     }
 
     private static final class Order {
-        final int id, quantity, totalCents;
+        final int id, quantity;
+        final long totalCents;
         String status;
-        Order(int id, int quantity, int totalCents, String status) {
+        Order(int id, int quantity, long totalCents, String status) {
             this.id = id; this.quantity = quantity; this.totalCents = totalCents; this.status = status;
         }
         String json() {

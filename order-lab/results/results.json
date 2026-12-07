@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T13:27:00.784921800Z",
+  "generatedAt": "2026-12-07T13:59:39.972513200Z",
   "javaVersion": "21.0.13.1",
-  "passed": 26,
-  "total": 26,
+  "passed": 27,
+  "total": 27,
   "cases": [
     {"name":"health endpoint","status":"PASS","expected":"200","actual":"200"},
     {"name":"product stock and price","status":"PASS","expected":"true","actual":"true"},
@@ -23,6 +23,7 @@
     {"name":"decimal quantity rejected","status":"PASS","expected":"400","actual":"400"},
     {"name":"empty request rejected","status":"PASS","expected":"400","actual":"400"},
     {"name":"malformed JSON rejected","status":"PASS","expected":"400","actual":"400"},
+    {"name":"leading zero JSON quantity rejected","status":"PASS","expected":"400","actual":"400"},
     {"name":"extra JSON field rejected","status":"PASS","expected":"400","actual":"400"},
     {"name":"unsupported route returns 404","status":"PASS","expected":"404","actual":"404"},
     {"name":"consecutive orders succeed","status":"PASS","expected":"true","actual":"true"},

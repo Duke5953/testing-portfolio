@@ -1,7 +1,7 @@
 Order Lab test run
-Generated: 2026-12-07T13:27:00.785922Z
+Generated: 2026-12-07T13:59:39.974824700Z
 Java: 21.0.13.1
-Passed: 26/26
+Passed: 27/27
 
 PASS health endpoint
 PASS product stock and price
@@ -22,6 +22,7 @@ PASS negative quantity rejected
 PASS decimal quantity rejected
 PASS empty request rejected
 PASS malformed JSON rejected
+PASS leading zero JSON quantity rejected
 PASS extra JSON field rejected
 PASS unsupported route returns 404
 PASS consecutive orders succeed

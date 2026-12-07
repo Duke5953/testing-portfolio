@@ -42,6 +42,7 @@ public final class OrderLabTest {
             check("decimal quantity rejected", 400, post(base, "/orders", "{\"quantity\":1.5}").statusCode());
             check("empty request rejected", 400, post(base, "/orders", "").statusCode());
             check("malformed JSON rejected", 400, post(base, "/orders", "{oops}").statusCode());
+            check("leading zero JSON quantity rejected", 400, post(base, "/orders", "{\"quantity\":01}").statusCode());
             check("extra JSON field rejected", 400, post(base, "/orders", "{\"quantity\":1,\"admin\":true}").statusCode());
             check("unsupported route returns 404", 404, get(base, "/missing").statusCode());
             HttpResponse<String> first = post(base, "/orders", "{\"quantity\":1}");
