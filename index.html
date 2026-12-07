@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="桂良璟的软件测试实习作品集，展示 Java 接口自动化、业务规则验证、权限测试及 AI 辅助开发实践。">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="桂良璟｜软件测试作品集">
+  <meta property="og:description" content="Java 接口自动化、业务规则验证与 AI 辅助开发实践。">
+  <title>桂良璟｜软件测试实习作品集</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="桂良璟作品集首页">GLJ<span>.</span></a>
+    <nav aria-label="主导航">
+      <a href="#projects">项目实践</a>
+      <a href="#approach">测试思路</a>
+      <a href="#ai">AI协作</a>
+      <a href="#contact">联系我</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> 2027届 · 软件测试 / 测试开发实习</p>
+        <h1 id="hero-title">把边界想清楚，<br><span>让结果可验证。</span></h1>
+        <p class="intro">我是桂良璟，计算机科学与技术专业本科生。关注接口自动化、权限控制、业务规则与数据一致性，通过测试场景设计和自动化验证理解软件行为。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">查看项目 <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="mailto:3229864245@qq.com">联系我 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note">武汉晴川学院 · 计算机科学与技术 · 本科<br>2023.09 — 2027.06</p>
+      </div>
+      <aside class="hero-card" aria-label="测试实践概览">
+        <div class="card-topline"><span>测试实践概览</span><span class="mono">01 / 04</span></div>
+        <div class="metric-grid">
+          <div class="metric"><strong>15</strong><span>接口自动化测试用例</span></div>
+          <div class="metric"><strong>10</strong><span>业务规则测试用例</span></div>
+        </div>
+        <div class="mini-flow" aria-label="测试工作流程">
+          <span>梳理需求</span><i aria-hidden="true">→</i><span>设计场景</span><i aria-hidden="true">→</i><span>自动化验证</span>
+        </div>
+        <p class="small-note">数量来自个人项目记录，不代表代码覆盖率或当前执行通过率。</p>
+      </aside>
+      <div class="hero-index" aria-hidden="true">QUALITY / 2027</div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">SELECTED WORK</p><h2 id="projects-title">项目实践<span class="heading-period"> / 01</span></h2></div>
+        <p class="section-aside">围绕真实业务规则，设计可复现、可检查的验证。</p>
+      </div>
+
+      <article class="project-card project-featured">
+        <div class="project-meta"><span class="project-number">01</span><span class="tag">接口自动化</span><span class="tag">Java</span></div>
+        <div class="project-content">
+          <div>
+            <h3>订单服务与接口自动化测试</h3>
+            <p class="project-summary">以登录、商品、下单、取消等流程为主线，验证接口行为与订单、库存数据之间的一致性。</p>
+          </div>
+          <div class="project-detail-grid">
+            <div><h4>测试关注</h4><p>正常、异常、边界与鉴权；金额计算、库存扣减、重复操作及单进程并发相关规则。</p></div>
+            <div><h4>工具与记录</h4><p>REST Assured · JUnit 5<br>15 条接口测试用例 · 10 条业务规则测试用例</p></div>
+            <div><h4>我的工作</h4><p>设计测试场景与断言，检查状态码、响应字段和库存/订单数据，核对失败路径的副作用。</p></div>
+          </div>
+        </div>
+        <div class="project-foot"><span>重点验证</span><span>库存不足不扣库存 · 取消不重复恢复库存 · 数据一致性</span></div>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-meta"><span class="project-number">02</span><span class="tag">权限与状态</span><span class="tag">Java</span></div>
+          <h3>校园集市 · 接口与数据测试</h3>
+          <p class="project-summary">围绕商品生命周期与用户权限，验证状态变化是否遵守业务约束。</p>
+          <ul class="detail-list">
+            <li><b>鉴权与权限</b>：未登录、无效 Token、非所有者及卖家本人操作。</li>
+            <li><b>状态流转</b>：验证“在售→预订→已售”以及已售商品禁止恢复在售。</li>
+            <li><b>接口与数据</b>：筛选、分页结构、非法参数与不存在商品的响应。</li>
+          </ul>
+          <div class="tool-line">MockMvc · JUnit 5 · Repository 测试</div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta"><span class="project-number">03</span><span class="tag">Web 项目</span><span class="tag">Python</span></div>
+          <h3>校园二手交易平台</h3>
+          <p class="project-summary">独立完成的课程项目实践，覆盖从 Web 功能到数据模型的实现。</p>
+          <ul class="detail-list">
+            <li>使用 Flask、SQLAlchemy 与 MySQL 实现校园二手交易平台。</li>
+            <li>实现用户认证、商品管理、评论接口及 JWT 身份认证。</li>
+            <li>本作品集不将未记录的项目测试数量或结果作为成果展示。</li>
+          </ul>
+          <div class="tool-line">Python · Flask · SQLAlchemy · MySQL · JWT</div>
+        </article>
+
+        <article class="project-card project-small">
+          <div class="project-meta"><span class="project-number">04</span><span class="tag">团队协作</span></div>
+          <h3>学生成绩管理系统</h3>
+          <p class="project-summary">4 人团队课程项目，担任组长。参与需求分析与数据库建模，围绕边界成绩、空数据和多课程场景核对排名、GPA 与统计结果。课程设计获优秀评价。</p>
+          <div class="tool-line">需求分析 · 数据校验 · 团队协作</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">HOW I TEST</p><h2 id="approach-title">从业务规则到验证结果<span class="heading-period"> / 02</span></h2></div>
+        <p class="section-aside">示例基于订单服务项目中已有的库存与取消规则。</p>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title"><span class="scenario-icon" aria-hidden="true">↳</span><div><p class="eyebrow">SCENARIO EXAMPLE</p><h3>库存不足时，系统应保持什么状态？</h3></div></div>
+        <div class="scenario-steps">
+          <div><span class="step-label">前置条件</span><p>商品库存低于本次下单数量。</p></div>
+          <div><span class="step-label">执行操作</span><p>提交下单请求，并读取接口响应及订单、库存数据。</p></div>
+          <div><span class="step-label">检查结果</span><p>核对下单失败，库存没有扣减，且没有生成订单。</p></div>
+        </div>
+        <p class="scenario-disclaimer">这是依据简历所述项目规则整理的测试思路示例，不是独立的测试报告或线上执行日志。</p>
+      </div>
+      <div class="principle-row">
+        <div><span class="principle-no">A</span><p><strong>正常与异常并看</strong><br>不只验证成功路径，也检查失败后系统是否留下副作用。</p></div>
+        <div><span class="principle-no">B</span><p><strong>响应与数据并验</strong><br>结合接口响应及订单/库存状态检查业务一致性。</p></div>
+        <div><span class="principle-no">C</span><p><strong>把结果说清楚</strong><br>区分实际记录、测试思路与尚未核验的数据。</p></div>
+      </div>
+    </section>
+
+    <section class="section ai-section" id="ai" aria-labelledby="ai-title">
+      <div class="ai-panel">
+        <div class="ai-symbol" aria-hidden="true">AI<span>+</span></div>
+        <div class="ai-copy"><p class="eyebrow">AI-ASSISTED PRACTICE</p><h2 id="ai-title">善用工具，也验证工具。</h2><p>项目开发中使用 ChatGPT、DeepSeek 辅助生成或修改部分代码。我的重点工作是测试场景设计、测试执行和结果验证；对 AI 产出的代码与建议，会结合项目需求和测试结果进行检查，不将辅助生成的实现表述为全部独立手写成果。</p><div class="ai-tools"><span>ChatGPT</span><span>DeepSeek</span><span>人工复核</span><span>自动化验证</span></div></div>
+      </div>
+    </section>
+
+    <section class="section skills-section" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">TOOLKIT</p><h2 id="skills-title">工具与基础<span class="heading-period"> / 03</span></h2></div>
+      </div>
+      <div class="skills-grid">
+        <div><span class="skill-category">自动化测试</span><p>REST Assured · MockMvc · JUnit 5</p></div>
+        <div><span class="skill-category">接口与协作</span><p>Postman · Git · Allure（了解）</p></div>
+        <div><span class="skill-category">开发基础</span><p>Java · Python · Flask · SQLAlchemy</p></div>
+        <div><span class="skill-category">协议与数据</span><p>HTTP · JSON · JWT · MySQL</p></div>
+        <div><span class="skill-category">测试方法</span><p>等价类 · 边界值 · 场景法 · 状态迁移</p></div>
+        <div><span class="skill-category">AI 辅助</span><p>ChatGPT · DeepSeek</p></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">OPEN TO OPPORTUNITIES</p><h2 id="contact-title">期待参与真实项目，<br>把质量细节做好。</h2></div>
+      <div class="contact-info"><p>桂良璟 · 软件测试 / 测试开发实习</p><a href="mailto:3229864245@qq.com">3229864245@qq.com <span aria-hidden="true">↗</span></a><small>武汉 · 2027届本科</small></div>
+    </section>
+  </main>
+
+  <footer><span>桂良璟 · 测试实践作品集</span><span>内容依据个人项目经历整理 · 2026</span></footer>
+</body>
+</html>
