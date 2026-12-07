@@ -106,6 +106,19 @@
       </div>
     </section>
 
+    <section class="section" id="order-lab" aria-labelledby="order-lab-title">
+      <div class="section-heading"><div><p class="eyebrow">RUNNABLE JAVA PROJECT</p><h2 id="order-lab-title">可复现的订单 API 测试</h2></div><p class="section-aside">为作品集新建的独立示例，与原简历项目分开记录。</p></div>
+      <article class="project-card">
+        <h3>真实 HTTP 请求，检查真实服务状态</h3>
+        <p class="project-summary">JDK 21 内置 HTTP 服务 + Java HttpClient。覆盖下单金额、累计库存、库存不足无副作用、取消与重复取消、非法 JSON，以及8个请求争抢1件库存。使用项目内的断言程序，不是 JUnit 或 REST Assured。</p>
+        <pre><code>javac -d build OrderLab.java OrderLabTest.java
+java -cp build OrderLabTest</code></pre>
+        <p>从 order-lab 目录执行。结果由实际运行生成，包含时间、Java版本及逐项断言；不代表代码覆盖率。</p>
+        <div class="hero-actions"><a class="button button-primary" href="https://github.com/Duke5953/testing-portfolio/tree/main/order-lab">源码与运行说明</a><a class="button button-quiet" href="order-lab/results/summary.txt">实际测试结果</a><a class="button button-quiet" href="order-lab/results/results.json">JSON记录</a></div>
+        <p class="small-note">本机内存服务，无登录、数据库或支付；并发验证仅限单进程，不是生产级或分布式事务保证。下方交互实验室仍为独立的浏览器模拟。</p>
+      </article>
+    </section>
+
     <section class="section approach-section" id="approach" aria-labelledby="approach-title">
       <div class="section-heading">
         <div><p class="eyebrow">HOW I TEST</p><h2 id="approach-title">从业务规则到验证结果<span class="heading-period"> / 02</span></h2></div>

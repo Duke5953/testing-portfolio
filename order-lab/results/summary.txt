@@ -1,0 +1,31 @@
+Order Lab test run
+Generated: 2026-12-07T13:27:00.785922Z
+Java: 21.0.13.1
+Passed: 26/26
+
+PASS health endpoint
+PASS product stock and price
+PASS create order status
+PASS order total is exact integer cents
+PASS successful order deducts stock
+PASS get existing order
+PASS insufficient inventory status
+PASS insufficient inventory has no side effects
+PASS cancel order status
+PASS cancel restores inventory once
+PASS repeated cancel rejected
+PASS repeated cancel does not over-restore
+PASS missing order returns 404
+PASS cancel missing order returns 404
+PASS zero quantity rejected
+PASS negative quantity rejected
+PASS decimal quantity rejected
+PASS empty request rejected
+PASS malformed JSON rejected
+PASS extra JSON field rejected
+PASS unsupported route returns 404
+PASS consecutive orders succeed
+PASS consecutive orders maintain cumulative inventory
+PASS concurrent limited-stock requests: one accepted
+PASS concurrent limited-stock requests: others rejected
+PASS concurrent requests leave zero stock
