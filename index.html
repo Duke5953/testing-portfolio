@@ -10,6 +10,7 @@
   <meta property="og:description" content="Java 接口自动化、业务规则验证与 AI 辅助开发实践。">
   <title>桂良璟｜软件测试实习作品集</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -111,13 +112,32 @@
         <p class="section-aside">示例基于订单服务项目中已有的库存与取消规则。</p>
       </div>
       <div class="scenario-card">
-        <div class="scenario-title"><span class="scenario-icon" aria-hidden="true">↳</span><div><p class="eyebrow">SCENARIO EXAMPLE</p><h3>库存不足时，系统应保持什么状态？</h3></div></div>
-        <div class="scenario-steps">
-          <div><span class="step-label">前置条件</span><p>商品库存低于本次下单数量。</p></div>
-          <div><span class="step-label">执行操作</span><p>提交下单请求，并读取接口响应及订单、库存数据。</p></div>
-          <div><span class="step-label">检查结果</span><p>核对下单失败，库存没有扣减，且没有生成订单。</p></div>
+        <div class="scenario-title"><span class="scenario-icon" aria-hidden="true">↳</span><div><p class="eyebrow">INTERACTIVE TEST LAB</p><h3>订单与库存规则：动手运行测试场景</h3></div></div>
+        <p class="lab-intro">调整库存和购买数量，模拟一次下单，再检查状态变化是否符合规则。也可以重置后单独演示取消订单和重复取消。</p>
+        <div class="lab-controls" aria-label="订单库存模拟器控制项">
+          <label class="lab-field">初始库存
+            <input id="initial-stock" type="number" min="0" max="99" step="1" value="5" inputmode="numeric">
+          </label>
+          <label class="lab-field">购买数量
+            <input id="purchase-quantity" type="number" min="1" max="99" step="1" value="2" inputmode="numeric">
+          </label>
+          <div class="lab-buttons">
+            <button class="lab-button lab-button-primary" id="place-order" type="button">模拟下单</button>
+            <button class="lab-button" id="cancel-order" type="button" disabled>取消当前订单</button>
+            <button class="lab-button lab-button-quiet" id="reset-lab" type="button">重置</button>
+          </div>
         </div>
-        <p class="scenario-disclaimer">这是依据简历所述项目规则整理的测试思路示例，不是独立的测试报告或线上执行日志。</p>
+        <p class="lab-validation" id="lab-validation" role="status" aria-live="polite"></p>
+        <div class="lab-state" aria-live="polite" aria-label="模拟状态">
+          <div><span>模拟库存</span><strong id="stock-value">5</strong></div>
+          <div><span>模拟订单</span><strong id="order-value">无</strong></div>
+          <div><span>模拟响应</span><strong id="response-value">等待操作</strong></div>
+        </div>
+        <div class="assertion-panel" aria-labelledby="assertion-title">
+          <div class="assertion-heading"><h4 id="assertion-title">本次断言检查</h4><button class="run-scenario" id="run-insufficient" type="button">演示库存不足</button></div>
+          <ul id="assertion-list" class="assertion-list"><li class="assertion-idle">执行操作后，这里会显示逐项检查结果。</li></ul>
+        </div>
+        <p class="scenario-disclaimer"><strong>演示边界：</strong>这是纯浏览器端的本地模拟，未调用真实 API、后端或数据库。通过状态只表示此演示规则的断言符合预期，不代表真实项目的执行报告、覆盖率、并发或事务验证。</p>
       </div>
       <div class="principle-row">
         <div><span class="principle-no">A</span><p><strong>正常与异常并看</strong><br>不只验证成功路径，也检查失败后系统是否留下副作用。</p></div>
