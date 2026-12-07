@@ -83,7 +83,38 @@ h2 { margin-bottom: 0; font-size: clamp(1.75rem, 3.3vw, 2.6rem); line-height: 1.
 .project-small .project-summary { max-width: 780px; margin: 0; }
 .approach-section { padding-top: 60px; }
 .scenario-card { padding: clamp(23px, 4vw, 42px); border-radius: 6px; background: var(--ink); color: white; }
-.scenario-title { display: flex; align-items: center; gap: 17px; margin-bottom: 29px; }
+.lab-intro { max-width: 740px; margin: -10px 0 25px; color: #d6e3dd; font-size: .82rem; }
+.lab-controls { display: grid; grid-template-columns: 130px 130px 1fr; align-items: end; gap: 14px; padding: 18px; border: 1px solid #516a62; border-radius: 5px; background: #203c36; }
+.lab-field { display: grid; gap: 6px; color: #c9d9d1; font-size: .7rem; }
+.lab-field input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #718980; border-radius: 3px; background: #f7faf8; color: #172b29; font: inherit; font-size: .9rem; }
+.lab-field input:focus-visible, .lab-button:focus-visible, .run-scenario:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.lab-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-button, .run-scenario { min-height: 40px; padding: 8px 12px; border: 1px solid #82978e; border-radius: 3px; background: transparent; color: white; font: inherit; font-size: .72rem; cursor: pointer; }
+.lab-button-primary { border-color: var(--lime); background: var(--lime); color: var(--ink); font-weight: 700; }
+.lab-button-quiet { margin-left: auto; border-color: transparent; color: #cedbd5; }
+.lab-button:disabled { opacity: .45; cursor: not-allowed; }
+.lab-button:not(:disabled):hover, .run-scenario:hover { background: #31564c; }
+.lab-button-primary:hover { background: #c9e45b !important; }
+.lab-validation { display: none; margin: 10px 0 0; color: #ffd3c8; font-size: .75rem; }
+.lab-validation.is-visible { display: block; }
+.lab-state { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+.lab-state > div { display: grid; gap: 2px; min-width: 0; padding: 13px 15px; border: 1px solid #516a62; border-radius: 4px; }
+.lab-state span { color: #b7c9c0; font-size: .66rem; }
+.lab-state strong { overflow-wrap: anywhere; color: white; font-size: .86rem; }
+.assertion-panel { margin-top: 16px; padding: 18px; border-radius: 4px; background: #f4f7f5; color: var(--ink); }
+.assertion-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.assertion-heading h4 { margin: 0; font-size: .82rem; }
+.run-scenario { min-height: 34px; padding: 5px 10px; border-color: var(--line); color: var(--green); font-size: .68rem; }
+.run-scenario:hover { color: white; }
+.assertion-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.assertion-list li { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 3px; background: white; font-size: .72rem; }
+.assertion-list small { color: #718079; font-size: .65rem; text-align: right; }
+.assertion-mark { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-weight: 700; }
+.assertion-pass .assertion-mark { background: #e2f2e8; color: #1b7950; }
+.assertion-fail .assertion-mark { background: #fae6e2; color: #a23f32; }
+.assertion-idle { display: block !important; color: #77857f; }
+.scenario-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+ display: flex; align-items: center; gap: 17px; margin-bottom: 29px; }
 .scenario-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--lime); color: var(--ink); font: 1.3rem var(--serif); }
 .scenario-title .eyebrow { margin-bottom: 5px; color: #a9d1bd; }
 .scenario-title h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.03em; }
@@ -140,7 +171,13 @@ footer { display: flex; justify-content: space-between; gap: 15px; padding-block
   .project-grid > .project-card { min-height: 0; }
   .project-small { grid-column: auto; }
   .scenario-steps { grid-template-columns: 1fr; gap: 17px; }
-  .principle-row { grid-template-columns: 1fr; }
+  .lab-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-buttons { grid-column: 1 / -1; }
+  .lab-button-quiet { margin-left: 0; }
+  .lab-state { grid-template-columns: 1fr; }
+  .assertion-list li { grid-template-columns: 20px minmax(0,1fr); }
+  .assertion-list small { grid-column: 2; text-align: left; }
+  .assertion-heading { align-items: flex-start; }
   .ai-panel { grid-template-columns: 1fr; gap: 14px; }
   .ai-symbol { font-size: 2.1rem; }
   .skills-grid { grid-template-columns: repeat(2,1fr); gap: 0 16px; }
